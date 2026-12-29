@@ -1,0 +1,9 @@
+@prefix : <http://example.org/> .
+
+:a a :Open ; :blockedBy :b .
+:b a :Open ; :awaits :g .
+:g :blockedBy :d .
+:c a :Open ; :blockedBy :d .
+:d a :Done .
+:e a :Open ; :child :f .
+:f a :Done .

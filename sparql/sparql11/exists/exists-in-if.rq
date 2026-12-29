@@ -1,0 +1,8 @@
+PREFIX : <http://example.org/>
+SELECT ?bead ?verdict {
+  ?bead a :Open .
+  BIND(IF(EXISTS { ?bead :blockedBy ?on FILTER NOT EXISTS { ?on a :Done } },
+    "blocked",
+    IF(EXISTS { ?bead :child ?child }, "parent", "free")) AS ?verdict)
+}
+ORDER BY ?bead

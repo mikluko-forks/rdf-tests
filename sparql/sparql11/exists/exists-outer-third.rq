@@ -1,0 +1,11 @@
+PREFIX : <http://example.org/>
+SELECT ?person {
+  ?person a :Person
+  FILTER EXISTS {
+    ?box a :Box
+    FILTER EXISTS {
+      ?box :holds ?thing
+      FILTER EXISTS { ?person :wants ?thing }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+@prefix : <http://example.org/> .
+
+:a a :Person ; :wants :apple .
+:b a :Person ; :wants :pear .
+:c a :Person .
+:box a :Box ; :holds :apple .

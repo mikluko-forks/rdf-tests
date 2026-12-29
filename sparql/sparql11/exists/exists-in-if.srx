@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<sparql xmlns="http://www.w3.org/2005/sparql-results#">
+  <head>
+    <variable name="bead"/>
+    <variable name="verdict"/>
+  </head>
+  <results>
+    <result>
+      <binding name="bead"><uri>http://example.org/a</uri></binding>
+      <binding name="verdict"><literal>blocked</literal></binding>
+    </result>
+    <result>
+      <binding name="bead"><uri>http://example.org/b</uri></binding>
+      <binding name="verdict"><literal>free</literal></binding>
+    </result>
+    <result>
+      <binding name="bead"><uri>http://example.org/c</uri></binding>
+      <binding name="verdict"><literal>free</literal></binding>
+    </result>
+    <result>
+      <binding name="bead"><uri>http://example.org/e</uri></binding>
+      <binding name="verdict"><literal>parent</literal></binding>
+    </result>
+  </results>
+</sparql>

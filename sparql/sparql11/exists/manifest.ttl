@@ -17,6 +17,9 @@
     :exists04
     :exists05
     :exists-graph-variable
+    :exists-outer-third
+    :exists-bound-third
+    :exists-in-if
   ).
 
 
@@ -91,4 +94,34 @@
            qt:graphData <exists-graph-variable.ttl>
           ] ;
     mf:result  <exists-graph-variable.srx>
+    .
+
+:exists-outer-third rdf:type mf:QueryEvaluationTest ;
+    mf:name "EXISTS three deep, only the innermost naming the variable of the row outside" ;
+    mf:feature sparql:exists ;
+    mf:action
+         [ qt:query  <exists-outer-third.rq> ;
+           qt:data   <exists-third.ttl>
+          ] ;
+    mf:result  <exists-outer-third.srx>
+    .
+
+:exists-bound-third rdf:type mf:QueryEvaluationTest ;
+    mf:name "EXISTS three deep, the innermost naming a variable that the first binds and the second does not name" ;
+    mf:feature sparql:exists ;
+    mf:action
+         [ qt:query  <exists-bound-third.rq> ;
+           qt:data   <exists-third.ttl>
+          ] ;
+    mf:result  <exists-bound-third.srx>
+    .
+
+:exists-in-if rdf:type mf:QueryEvaluationTest ;
+    mf:name "EXISTS inside IF, with NOT EXISTS inside it" ;
+    mf:feature sparql:exists ;
+    mf:action
+         [ qt:query  <exists-in-if.rq> ;
+           qt:data   <exists-in-if.ttl>
+          ] ;
+    mf:result  <exists-in-if.srx>
     .
